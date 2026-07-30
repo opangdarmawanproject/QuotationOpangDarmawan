@@ -89,21 +89,21 @@
                 <div contenteditable="true" id="company-address" class="editable text-sm text-gray-500 mt-1 whitespace-pre-wrap">Jl. Kreatif Berkarya No. 12
 Jakarta Selatan, 12345
 Phone: +62 812 3456 7890</div>
+        </div>
+        <div class="text-right w-5/12">
+            <h2 class="text-4xl font-serif-title font-bold text-gray-200 uppercase tracking-widest mb-4">Quotation</h2>
+            <div class="grid grid-cols-2 gap-2 text-sm text-gray-600 mb-1">
+                <span class="font-semibold">Tanggal:</span>
+                <div contenteditable="true" id="quote-date" class="editable text-right text-gray-800 font-medium whitespace-nowrap"></div>
             </div>
-            <div class="text-right w-1/3">
-                <h2 class="text-4xl font-serif-title font-bold text-gray-200 uppercase tracking-widest mb-4">Quotation</h2>
-                <div class="grid grid-cols-2 gap-2 text-sm text-gray-600 mb-1">
-                    <span class="font-semibold">Tanggal:</span>
-                    <input type="date" id="quote-date" class="editable text-right text-gray-800 font-medium bg-transparent">
-                </div>
-                <div class="grid grid-cols-2 gap-2 text-sm text-gray-600">
-                    <span class="font-semibold">Nomor:</span>
-                    <div contenteditable="true" id="quote-number" class="editable text-right text-gray-800 font-medium">QT-2023-008</div>
-                </div>
+            <div class="grid grid-cols-2 gap-2 text-sm text-gray-600">
+                <span class="font-semibold">Nomor:</span>
+                <div contenteditable="true" id="quote-number" class="editable text-right text-gray-800 font-medium">QT-2023-008</div>
             </div>
         </div>
+    </div>
 
-        <div class="mb-10 border-t border-gray-200 pt-6 flex justify-between">
+    <div class="mb-10 border-t border-gray-200 pt-6 flex justify-between">
             <div class="w-1/2">
                 <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Ditujukan Kepada:</h3>
                 <div contenteditable="true" id="client-name" class="editable text-lg font-semibold text-gray-800 mb-1">Bpk. Budi Santoso</div>
@@ -169,15 +169,17 @@ Jakarta Pusat</div>
                 id: 2,
                 desc: 'Pembuatan 5 Reels / Shorts (Durasi 1 Menit)\n- Diambil dari potongan video 2 jam\n- Format Vertikal (9:16)\n- Subtitle Dinamis',
                 qty: 5,
-                price: 200000
-            }
-        ];
+            price: 200000
+        }
+    ];
 
-        // Format tanggal hari ini
-        document.getElementById('quote-date').valueAsDate = new Date();
+    // Format tanggal hari ini menjadi teks lokal Indonesia agar aman saat di-render canvas
+    const today = new Date();
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('quote-date').innerText = today.toLocaleDateString('id-ID', options);
 
-        // Helper untuk memformat angka menjadi Rupiah
-        const formatIDR = (number) => {
+    // Helper untuk memformat angka menjadi Rupiah
+    const formatIDR = (number) => {
             return new Intl.NumberFormat('id-ID', {
                 style: 'currency',
                 currency: 'IDR',
@@ -301,15 +303,15 @@ Jakarta Pusat</div>
         }
 
         // 3. Fungsi Export Excel menggunakan SheetJS
-        function exportExcel() {
-            // Karena sekarang kita pakai div (contenteditable), akses datanya menggunakan innerText, bukan value.
-            const companyName = document.getElementById('company-name').innerText;
-            const quoteNumber = document.getElementById('quote-number').innerText;
-            const quoteDate = document.getElementById('quote-date').value;
-            const clientName = document.getElementById('client-name').innerText;
-            const clientCompany = document.getElementById('client-company').innerText;
-            
-            // Siapkan struktur array 2D untuk Excel
+    function exportExcel() {
+        // Karena sekarang kita pakai div (contenteditable), akses datanya menggunakan innerText, bukan value.
+        const companyName = document.getElementById('company-name').innerText;
+        const quoteNumber = document.getElementById('quote-number').innerText;
+        const quoteDate = document.getElementById('quote-date').innerText;
+        const clientName = document.getElementById('client-name').innerText;
+        const clientCompany = document.getElementById('client-company').innerText;
+        
+        // Siapkan struktur array 2D untuk Excel
             let excelData = [
                 [companyName],
                 ["QUOTATION"],
